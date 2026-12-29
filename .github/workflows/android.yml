@@ -34,10 +34,10 @@ jobs:
           keytool -genkeypair -v -keystore app/release_keystore.jks -alias mediadl -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=MediaDL,OU=Dev,O=Dev,L=Algiers,ST=Algiers,C=DZ"
           touch local.properties
           cat << 'EOF' > keystore.properties
-          storeFile=release_keystore.jks
-          storePassword=android
-          keyAlias=mediadl
-          keyPassword=android
+          signingConfig.storeFile=release_keystore.jks
+          signingConfig.storePassword=android
+          signingConfig.keyAlias=mediadl
+          signingConfig.keyPassword=android
           EOF
           chmod +x gradlew
 
